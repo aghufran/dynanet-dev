@@ -9,6 +9,9 @@
 #
 #   ./publish.sh            copy + build (goes live)
 #   ./publish.sh --copy     copy only, no build
+# Help:  bash ~/training/publish.sh help   (also -h, --help; changes nothing)
+# help, -h or --help: print the description above and exit without doing anything.
+case "${1:-}" in help|-h|--help) awk 'NR==1&&/^#!/{next} /^#/{sub(/^# ?/,""); print; next} {exit}' "$0"; exit 0 ;; esac
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 site=$HOME/webstack/site
